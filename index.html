@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- BASIC META -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+
+    <meta name="description"
+        content="VOID — Enter the unknown. A mysterious digital experience beyond ordinary boundaries.">
+
+    <meta name="keywords"
+        content="VOID, cyberpunk, horror, digital archive, terminal, futuristic website">
+
+    <meta name="author" content="VOID Project">
+
+    <!-- SOCIAL MEDIA PREVIEW -->
+    <meta property="og:title" content="VOID | Enter the Unknown">
+    <meta property="og:description"
+        content="Reality is just a layer. Discover what hides in the shadows.">
+    <meta property="og:type" content="website">
+
+    <!-- WEBSITE TITLE -->
+    <title>VOID — Enter the Unknown</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23050505'/%3E%3Ctext x='50' y='72' font-size='65' text-anchor='middle' fill='%23ff263c' font-family='monospace'%3EV%3C/text%3E%3C/svg%3E">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <!-- =================================
+         LOADING SCREEN
+    ================================== -->
+
+    <div class="void-loader" id="void-loader">
+
+        <div class="loader-content">
+
+            <h1 class="loader-logo">VOID<span>.</span></h1>
+
+            <p>INITIALIZING UNKNOWN NETWORK</p>
+
+            <div class="loader-line">
+                <div class="loader-progress"></div>
+            </div>
+
+            <span class="loader-status" id="loader-status">
+                ESTABLISHING CONNECTION...
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         ACCESSIBILITY
+    ================================== -->
+
+    <a href="#home" class="skip-link">
+        Skip to main content
+    </a>
+
+
+    <!-- =================================
+         MOUSE GLOW
+    ================================== -->
+
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+
+    <!-- =================================
+         SCROLL PROGRESS
+    ================================== -->
+
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+
+    <!-- =================================
+         TOP SYSTEM HUD
+    ================================== -->
+
+    <div class="hud" aria-hidden="true">
+
+        <span id="hud-coords">X:0000 Y:0000</span>
+
+        <span id="hud-clock">00:00:00</span>
+
+        <span id="hud-fps">-- FPS</span>
+
+    </div>
+
+
+    <!-- =================================
+         NAVIGATION
+    ================================== -->
+
+    <nav class="navbar" aria-label="Main navigation">
+
+        <a href="#home" class="logo">
+            VOID<span>.</span>
+        </a>
+
+
+        <button
+            class="nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav-links">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+
+        <div class="nav-links" id="nav-links">
+
+            <a href="#home" class="active">HOME</a>
+
+            <a href="#about">ABOUT</a>
+
+            <a href="#archives">ARCHIVES</a>
+
+            <a href="#terminal">TERMINAL</a>
+
+            <a href="#contact">CONTACT</a>
+
+        </div>
+
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            <span id="uptime">SYSTEM ONLINE</span>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =================================
+         HERO SECTION
+    ================================== -->
+
+    <header class="hero" id="home">
+
+
+        <!-- Animated Background -->
+
+        <canvas id="dump" aria-hidden="true"></canvas>
+
+
+        <!-- Background Effects -->
+
+        <div class="hero-grain" aria-hidden="true"></div>
+
+        <div class="hero-scanlines" aria-hidden="true"></div>
+
+
+        <!-- Hero Content -->
+
+        <div class="hero-content">
+
+            <p class="boot-line">
+                <span id="boot-text"></span>
+                <span class="caret" aria-hidden="true">▌</span>
+            </p>
+
+
+            <p class="hero-label">
+                [ ACCESS GRANTED ] // UNKNOWN NETWORK
+            </p>
+
+
+            <h1 class="hero-title">
+
+                <span data-decode>WELCOME TO</span>
+
+                <span
+                    class="big glitch"
+                    data-decode
+                    data-text="VOID">VOID</span>
+
+            </h1>
+
+
+            <p class="lead">
+
+                Reality is just a layer.
+
+                Behind it lies something you were never meant to see.
+
+            </p>
+
+
+            <!-- Hero Buttons -->
+
+            <div class="hero-buttons">
+
+                <a href="#terminal" class="btn btn-primary">
+                    ENTER THE VOID <span>↗</span>
+                </a>
+
+                <a href="#archives" class="btn btn-secondary">
+                    EXPLORE ARCHIVES
+                </a>
+
+            </div>
+
+
+            <!-- Live Hero Information -->
+
+            <div class="hero-meta">
+
+                <span>NETWORK: ENCRYPTED</span>
+
+                <span>LOCATION: UNKNOWN</span>
+
+                <span>THREAT LEVEL: UNDEFINED</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Hero Bottom -->
+
+        <div class="hero-bottom">
+
+            <span>UNKNOWN TERRITORY</span>
+
+            <span>EST. 2026</span>
+
+            <a href="#about">SCROLL TO DESCEND ↓</a>
+
+        </div>
+
+
+        <!-- Hidden Hint -->
+
+        <p class="hint">
+            Something is hidden in the memory dump.
+            Move your light over it.
+        </p>
+
+    </header>
+
+
+
+    <main>
+
+
+        <!-- =================================
+             ABOUT SECTION
+        ================================== -->
+
+        <section class="about" id="about">
+
+            <div class="section-heading" data-reveal>
+
+                <span class="section-label">
+                    // 01 — THE UNKNOWN
+                </span>
+
+                <span class="section-number">
+                    001
+                </span>
+
+            </div>
+
+
+            <div class="about-content">
+
+                <h2 data-reveal>
+
+                    NOT EVERYTHING IS MEANT TO BE
+                    <span>FOUND.</span>
+
+                </h2>
+
+
+                <p data-reveal>
+
+                    A digital space beyond ordinary boundaries.
+
+                    Explore the unknown, question reality and discover
+                    what hides in the shadows.
+
+                </p>
+
+
+                <div class="about-stats" data-reveal>
+
+                    <div class="stat">
+
+                        <span class="stat-number">01</span>
+
+                        <span class="stat-label">UNKNOWN WORLD</span>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <span class="stat-number">02</span>
+
+                        <span class="stat-label">RESTRICTED FILES</span>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <span class="stat-number">03</span>
+
+                        <span class="stat-label">LOST SIGNALS</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             CLASSIFIED ARCHIVES
+        ================================== -->
+
+        <section class="classified-section" id="archives">
+
+            <div class="section-heading" data-reveal>
+
+                <span class="section-label">
+                    // 02 — CLASSIFIED ARCHIVES
+                </span>
+
+                <span class="section-number">002</span>
+
+            </div>
+
+
+            <h2 class="classified-heading" data-reveal>
+
+                FORBIDDEN <span>FILES.</span>
+
+            </h2>
+
+
+            <p class="classified-description" data-reveal>
+
+                Some information was never meant to be discovered.
+
+            </p>
+
+
+            <div class="classified-grid">
+
+
+                <!-- FILE ONE -->
+
+                <a
+                    href="#terminal"
+                    class="file-card"
+                    data-command="secret">
+
+                    <div class="file-top">
+
+                        <span>FILE_001</span>
+
+                        <span class="file-status">
+                            RESTRICTED
+                        </span>
+
+                    </div>
+
+
+                    <div class="file-icon" aria-hidden="true">
+                        ◈
+                    </div>
+
+
+                    <h3>THE HIDDEN TRUTH</h3>
+
+
+                    <p>
+                        Some secrets are buried for a reason.
+                    </p>
+
+
+                    <div class="file-bottom">
+
+                        <span>ACCESS FILE</span>
+
+                        <span>↗</span>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- FILE TWO -->
+
+                <a
+                    href="#terminal"
+                    class="file-card"
+                    data-command="matrix">
+
+                    <div class="file-top">
+
+                        <span>FILE_002</span>
+
+                        <span class="file-status">
+                            ENCRYPTED
+                        </span>
+
+                    </div>
+
+
+                    <div class="file-icon" aria-hidden="true">
+                        ⌘
+                    </div>
+
+
+                    <h3>THE RED ROOM</h3>
+
+
+                    <p>
+                        Reality becomes questionable beyond this point.
+                    </p>
+
+
+                    <div class="file-bottom">
+
+                        <span>ACCESS FILE</span>
+
+                        <span>↗</span>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- FILE THREE -->
+
+                <a
+                    href="#terminal"
+                    class="file-card"
+                    data-command="whoami">
+
+                    <div class="file-top">
+
+                        <span>FILE_003</span>
+
+                        <span class="file-status">
+                            UNKNOWN
+                        </span>
+
+                    </div>
+
+
+                    <div class="file-icon" aria-hidden="true">
+                        ◉
+                    </div>
+
+
+                    <h3>UNKNOWN ENTITY</h3>
+
+
+                    <p>
+                        Someone or something is observing.
+                    </p>
+
+
+                    <div class="file-bottom">
+
+                        <span>ACCESS FILE</span>
+
+                        <span>↗</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             SYSTEM TERMINAL
+        ================================== -->
+
+        <section class="terminal-section" id="terminal">
+
+
+            <div class="section-heading" data-reveal>
+
+                <span class="section-label">
+                    // 03 — SYSTEM TERMINAL
+                </span>
+
+                <span class="section-number">003</span>
+
+            </div>
+
+
+            <div class="terminal" data-reveal>
+
+
+                <!-- Terminal Header -->
+
+                <div class="terminal-header">
+
+                    <div class="terminal-title">
+
+                        <span class="terminal-indicator"></span>
+
+                        VOID_SYSTEM.EXE
+
+                    </div>
+
+
+                    <span class="terminal-security">
+                        🔒 ENCRYPTED SESSION
+                    </span>
+
+                </div>
+
+
+                <!-- Terminal Body -->
+
+                <div class="terminal-body" id="terminal-body">
+
+
+                    <div
+                        id="terminal-output"
+                        class="terminal-output"
+                        role="log"
+                        aria-live="polite"
+                        aria-relevant="additions text">
+
+                        <p class="sys">
+                            VOID SYSTEM [VERSION 3.0.0]
+                        </p>
+
+                        <p class="dim">
+                            Connection established.
+                        </p>
+
+                        <p class="dim">
+                            Type 'help' to list available commands.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Terminal Input -->
+
+                    <label class="terminal-input">
+
+                        <span>visitor@void:~$</span>
+
+                        <input
+                            type="text"
+                            id="command-input"
+                            placeholder="Enter a command..."
+                            autocomplete="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            aria-label="Enter terminal command"
+                            aria-describedby="terminal-help">
+
+                    </label>
+
+
+                    <p class="terminal-hint" id="terminal-help">
+
+                        ENTER TO EXECUTE
+                        <span>•</span>
+                        TAB TO COMPLETE
+                        <span>•</span>
+                        ↑ ↓ HISTORY
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quick Commands -->
+
+            <div class="terminal-shortcuts" data-reveal>
+
+                <span>QUICK ACCESS:</span>
+
+                <button type="button" data-terminal-command="help">
+                    HELP
+                </button>
+
+                <button type="button" data-terminal-command="status">
+                    STATUS
+                </button>
+
+                <button type="button" data-terminal-command="secret">
+                    SECRET
+                </button>
+
+                <button type="button" data-terminal-command="clear">
+                    CLEAR
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             FINAL TRANSMISSION
+        ================================== -->
+
+        <section class="transmission-section" data-reveal>
+
+            <p class="section-label">
+                // 04 — FINAL TRANSMISSION
+            </p>
+
+
+            <h2>
+
+                YOU HAVE REACHED
+                <span>THE END.</span>
+
+            </h2>
+
+
+            <p>
+
+                But the unknown never ends.
+
+            </p>
+
+
+            <a href="#home" class="btn btn-primary">
+
+                RETURN TO BEGINNING ↑
+
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer id="contact">
+
+        <div class="footer-main">
+
+
+            <div class="footer-brand">
+
+                <a href="#home" class="footer-logo">
+                    VOID<span>.</span>
+                </a>
+
+                <p>
+                    YOU WERE NEVER SUPPOSED TO FIND THIS.
+                </p>
+
+            </div>
+
+
+            <div class="footer-info">
+
+                <span>SYSTEM VERSION 3.0</span>
+
+                <span>STATUS: ONLINE</span>
+
+                <span>END OF TRANSMISSION.</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>© 2026 VOID PROJECT</span>
+
+            <span>DESIGNED IN THE UNKNOWN.</span>
+
+        </div>
+
+    </footer>
+
+
+<!-- VOID SECRET HAMSTER -->
+<button class="void-hamster" id="void-hamster"
+        aria-label="Interact with the secret hamster">
+    <span class="hamster-message" id="hamster-message">
+        The void has a visitor...
+    </span>
+    <span class="hamster-character">🐹</span>
+    <span class="hamster-status">UNKNOWN LIFEFORM</span>
+</button>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script src="script.js" defer></script>
+
+
+</body>
+
+</html>
